@@ -324,7 +324,6 @@ mod tests {
     use super::*;
     use crate::event::{Event, EventHandler, EventMetadata};
     use async_trait::async_trait;
-    use chrono::Utc;
     use std::any::Any;
     use std::sync::atomic::{AtomicU32, Ordering};
     use uuid::Uuid;
@@ -354,7 +353,7 @@ mod tests {
             self.metadata.id
         }
 
-        fn timestamp(&self) -> chrono::DateTime<Utc> {
+        fn timestamp(&self) -> time::OffsetDateTime {
             self.metadata.timestamp
         }
 

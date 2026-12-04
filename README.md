@@ -19,7 +19,7 @@ armature-events = "0.1"
 ```rust,ignore
 use armature_events::{Event, EventBus, EventHandler, EventHandlerError, EventMetadata, TypedEventHandler};
 use async_trait::async_trait;
-use chrono::{DateTime, Utc};
+use time::OffsetDateTime;
 use std::any::Any;
 use uuid::Uuid;
 
@@ -33,7 +33,7 @@ struct UserCreated {
 impl Event for UserCreated {
     fn event_name(&self) -> &str { "user_created" }
     fn event_id(&self) -> Uuid { self.metadata.id }
-    fn timestamp(&self) -> DateTime<Utc> { self.metadata.timestamp }
+    fn timestamp(&self) -> OffsetDateTime { self.metadata.timestamp }
     fn as_any(&self) -> &dyn Any { self }
     fn clone_event(&self) -> Box<dyn Event> { Box::new(self.clone()) }
 }
