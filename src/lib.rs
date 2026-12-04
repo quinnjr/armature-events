@@ -18,6 +18,7 @@
 //! ```rust,ignore
 //! use armature_events::*;
 //! use async_trait::async_trait;
+//! use time::OffsetDateTime;
 //!
 //! // Define an event
 //! #[derive(Debug, Clone)]
@@ -30,7 +31,7 @@
 //! impl Event for UserCreatedEvent {
 //!     fn event_name(&self) -> &str { "user_created" }
 //!     fn event_id(&self) -> Uuid { self.metadata.id }
-//!     fn timestamp(&self) -> DateTime<Utc> { self.metadata.timestamp }
+//!     fn timestamp(&self) -> OffsetDateTime { self.metadata.timestamp }
 //!     fn as_any(&self) -> &dyn Any { self }
 //!     fn clone_event(&self) -> Box<dyn Event> { Box::new(self.clone()) }
 //! }
@@ -112,6 +113,7 @@
 
 pub mod bus;
 pub mod event;
+mod rfc3339;
 
 pub use bus::{EventBus, EventBusBuilder, EventBusConfig, EventBusError, PublishReport};
 pub use event::{

@@ -11,6 +11,11 @@ Earlier changes are recorded in the workspace [`CHANGELOG.md`](../CHANGELOG.md).
 
 ### Changed
 
+- **Breaking:** replaced `chrono` with `time` 0.3 (`chrono` is unmaintained, RUSTSEC-2026-0543). Public API changes:
+  - `Event::timestamp(&self) -> chrono::DateTime<Utc>` → `Event::timestamp(&self) -> time::OffsetDateTime` (every `Event` implementation must change its signature).
+  - `EventMetadata::timestamp: chrono::DateTime<Utc>` → `time::OffsetDateTime` (always UTC; `EventMetadata::new` uses `OffsetDateTime::now_utc()`). This also affects `DomainEvent`, which flattens `EventMetadata`.
+
+  The serde wire format is unchanged: `timestamp` is still written byte-for-byte as chrono wrote it (RFC 3339 in UTC with a `Z` suffix and a 0/3/6/9-digit fraction, e.g. `"2026-01-02T03:04:05.120Z"`), any RFC 3339 value is accepted on input and normalized to UTC, and JSON written by the chrono-based versions still deserializes. To migrate, add `time = "0.3"` to your `Cargo.toml`, replace `chrono::DateTime<Utc>` with `time::OffsetDateTime` and `Utc::now()` with `OffsetDateTime::now_utc()`.
 - Raised the MSRV to Rust 1.100 (`rust-version = "1.100"`); the CI MSRV job now checks on 1.100.0.
 
 ## [0.3.3] - 2026-10-29
